@@ -37,7 +37,7 @@ export const getSelectedCount = (selectedProducts, category) => {
 
 export const getOriginalTotal = (selectedProducts) => {
   return selectedProducts.reduce(
-    (total, product) => total + product.originalPrice * product.totalQuantity,
+    (total, product) => total + (product.originalPrice ?? product.price) * product.totalQuantity,
     0,
   );
 };
